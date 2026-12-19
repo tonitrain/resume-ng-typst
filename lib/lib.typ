@@ -15,6 +15,20 @@
   heading(level: 1, title)
 }
 
+#let resume-section(title) = {
+  block(
+    width: 100%,
+    above: 6pt,
+    below: 5pt,
+    inset: (bottom: 2pt),
+    stroke: (bottom: 1pt),
+    breakable: false,
+    sticky: true,
+  )[
+    #resume-heading(title)
+  ]
+}
+
 // The project function defines how your document looks.
 // It takes your content and some metadata and formats it.
 // Go ahead and customize it to your liking!
@@ -23,7 +37,7 @@
   author: (),
   contacts: (),
   avatar: none,
-  avatar-height: 4.0cm,
+  avatar-height: 3.5cm,
   header-left: none,
   header-section: none,
   body,
@@ -69,11 +83,17 @@
       )
     ]
   } else if avatar == none {
+    v(0.7cm)
     align(center)[
       #block(text(weight: 700, 1.7em, author.name))
+      #v(0.3cm)
+      #resume-contacts(contacts)
     ]
-
-    resume-contacts(contacts)
+    if header-left != none {
+      v(0.3cm)
+      header-left
+    }
+    v(0.4cm)
   } else if header-left != none {
     grid(
       columns: (1fr, auto),
@@ -171,18 +191,4 @@
     right: right,
     body
   )
-}
-
-#let resume-section(title) = {
-  block(
-    width: 100%,
-    above: 6pt,
-    below: 5pt,
-    inset: (bottom: 2pt),
-    stroke: (bottom: 1pt),
-    breakable: false,
-    sticky: true,
-  )[
-    #resume-heading(title)
-  ]
 }
